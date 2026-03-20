@@ -1,0 +1,19 @@
+# Root GitIgnore for Monorepo
+node_modules
+.DS_Store
+dist
+.env
+.env.local
+.next
+.wrangler
+
+# API local state
+api/.wrangler
+api/.dev.vars
+
+# Web local state
+web/.next
+web/node_modules
+web/.env
+web/.env.local
+web/npm_cache_local

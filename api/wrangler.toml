@@ -1,0 +1,19 @@
+name = "api"
+main = "src/index.ts"
+compatibility_date = "2024-03-20"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+JWT_SECRET = "super-secret-key-change-in-prod"
+WEBHOOK_URL = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "white-label-db"
+database_id = "72fc1273-b231-41f1-9c74-d51c87325744"
+migrations_dir = "./src/db"
+
+# [[r2_buckets]]
+# binding = "BUCKET"
+# bucket_name = "white-label-bucket"
+# preview_bucket_name = "white-label-preview-bucket"
