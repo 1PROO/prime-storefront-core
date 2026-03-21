@@ -24,7 +24,7 @@ export default async function CategoryPage({ params }: { params: { slug: string 
         <h1 className="text-3xl font-bold mb-8 capitalize">{categoryName}</h1>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {items?.map((item) => (
+          {items?.map((item: any) => (
             <Link key={item.id} href={`/item/${item.id}`} className="group bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden">
                <div className="aspect-square bg-gray-100">
                 {item.image_url ? (
