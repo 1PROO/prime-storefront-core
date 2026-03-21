@@ -17,3 +17,6 @@ web/node_modules
 web/.env
 web/.env.local
 web/npm_cache_local
+
+.vercel
+.env*.local

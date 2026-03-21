@@ -3,12 +3,12 @@
 import { useCart } from '@/hooks/useCart'
 import { clearCart } from '@/lib/cart'
 import { fetchApi } from '@/lib/api'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { CheckCircle2, ChevronRight, Home } from 'lucide-react'
 
-export default function CheckoutPage() {
+function CheckoutContent() {
   const { cart, totalPrice } = useCart()
   const searchParams = useSearchParams()
   const router = useRouter()
@@ -235,5 +235,13 @@ export default function CheckoutPage() {
 
       </div>
     </div>
+  )
+}
+
+export default function CheckoutPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center font-bold text-gray-400">Loading Checkout...</div>}>
+      <CheckoutContent />
+    </Suspense>
   )
 }
