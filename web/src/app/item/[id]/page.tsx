@@ -3,9 +3,10 @@ import { fetchStoreSettings } from '@/lib/theme'
 import Link from 'next/link'
 import AddToCartButton from '@/components/AddToCartButton'
 
-export default async function ItemPage({ params }: { params: { id: string } }) {
+export default async function ItemPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
   const [item, settings] = await Promise.all([
-    fetchApi<any>(`/items/${params.id}`),
+    fetchApi<any>(`/items/${id}`),
     fetchStoreSettings()
   ])
 

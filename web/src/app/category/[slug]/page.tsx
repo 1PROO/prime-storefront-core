@@ -2,14 +2,15 @@ import { fetchApi } from '@/lib/api'
 import { fetchStoreSettings } from '@/lib/theme'
 import Link from 'next/link'
 
-export default async function CategoryPage({ params }: { params: { slug: string } }) {
+export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
   const [items, settings] = await Promise.all([
-    fetchApi<any[]>(`/items?category_slug=${params.slug}`),
+    fetchApi<any[]>(`/items?category_slug=${slug}`),
     fetchStoreSettings()
   ])
 
   const storeName = settings?.store_name || 'Store'
-  const categoryName = items?.[0]?.category_name || params.slug.replace('-', ' ')
+  const categoryName = items?.[0]?.category_name || slug.replace('-', ' ')
 
   return (
     <div className="min-h-screen bg-gray-50">
