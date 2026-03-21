@@ -29,8 +29,10 @@ app.route('/upload', upload)
 
 // R2 image serving route
 app.get('/cdn/*', async (c) => {
+  const bucket = c.env.BUCKET
+  if (!bucket) return c.text('R2 Storage currently disabled.', 403)
   const key = c.req.path.replace('/cdn/', '')
-  const object = await c.env.BUCKET.get(key)
+  const object = await bucket.get(key)
   if (!object) return c.text('Not Found', 404)
   const headers = new Headers()
   object.writeHttpMetadata(headers)

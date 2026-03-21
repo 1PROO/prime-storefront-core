@@ -88,7 +88,7 @@ export default async function HomePage() {
           { label: 'Premium Brands', value: '50+', icon: Package },
           { label: 'Active Services', value: '15+', icon: Zap },
           { label: 'Happy Clients', value: '100%', icon: ShieldCheck }
-        ].map((stat, i) => (
+        ].map((stat: any, i: number) => (
           <div key={i} className="bg-white p-6 rounded-3xl border border-gray-100 flex flex-col items-center text-center hover:border-[var(--color-primary)]/20 transition-colors">
             <stat.icon className="text-[var(--color-primary)] mb-3 opacity-60" size={24} />
             <h4 className="text-2xl font-black text-gray-900">{stat.value}</h4>
@@ -111,7 +111,7 @@ export default async function HomePage() {
             { step: '01', title: 'Discover & Choose', text: 'Browse our diverse catalog of premium goods and professional services tailored to your needs.', icon: Package },
             { step: '02', title: 'Place Your Request', text: 'Orders and service leads are placed instantly without prepayment. We prioritize your privacy and speed.', icon: PhoneCall },
             { step: '03', title: 'Execution & Delivery', text: 'Receive your goods via COD or have our experts perform on-site services at your scheduled time.', icon: ShieldCheck }
-          ].map((item, i) => (
+          ].map((item: any, i: number) => (
             <div key={i} className="flex flex-col items-center text-center group/step">
                <div className="w-16 h-16 rounded-2xl bg-gray-50 flex items-center justify-center text-[var(--color-primary)] mb-6 border border-gray-100 group-hover/step:bg-[var(--color-primary)] group-hover/step:text-white transition-all duration-300">
                  <item.icon size={30} />
