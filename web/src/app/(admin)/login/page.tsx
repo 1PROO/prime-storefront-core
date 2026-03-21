@@ -19,7 +19,7 @@ export default function LoginPage() {
     try {
       const res = await fetchApi<{ token: string }>('/auth/login', {
         method: 'POST',
-        body: { username, password }
+        body: JSON.stringify({ username, password })
       })
       
       localStorage.setItem('admin_token', res.token)

@@ -19,7 +19,7 @@ interface Item {
 
 interface Category { id: number; name: string; slug: string }
 
-const emptyItem = { title: '', description: '', price: 0, type: 'product' as const, meta_data: {} as Record<string, any>, category_id: null as number | null, image_url: '', is_active: 1 }
+const emptyItem = { title: '', description: '', price: 0, type: 'product' as 'product' | 'service', meta_data: {} as Record<string, any>, category_id: null as number | null, image_url: '', is_active: 1 }
 
 export default function ItemsPage() {
   const [items, setItems] = useState<Item[]>([])
